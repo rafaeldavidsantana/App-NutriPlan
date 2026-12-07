@@ -1,0 +1,14 @@
+cat << 'EOF' > .gitignore
+# Variáveis de ambiente e segredos
+.env
+.env.local
+
+# Dependências e builds (ajuste conforme a linguagem do app)
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+.gradle/
+EOF

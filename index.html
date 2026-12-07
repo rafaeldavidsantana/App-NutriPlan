@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriPlan — Seu Plano Alimentar Personalizado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TELA 1: BOAS-VINDAS, LOGIN & SEGURANÇA (Slides 1 e 2)
+       ========================================================= -->
+  <section id="view-auth" class="auth-screen">
+    <div class="blob-top-right"></div>
+    <div class="blob-bottom-left"></div>
+
+    <div class="auth-container">
+      <div class="auth-hero">
+        <div class="brand-logo lg">
+          <span class="brand-mark"></span>
+          <span>NutriPlan</span>
+        </div>
+        <h1>Seu Plano Alimentar Personalizado com Saúde e Tecnologia</h1>
+        <div class="auth-divider"></div>
+        <p>
+          Transformando a gestão nutricional em uma experiência prática, inteligente e acessível para o seu dia a dia.
+        </p>
+
+        <div class="auth-highlights">
+          <div class="auth-highlight-card">
+            <strong>Perfil Individualizado</strong>
+            <span>Metas, restrições alimentares e hábitos diários integrados.</span>
+          </div>
+          <div class="auth-highlight-card cream">
+            <strong>Substituições Inteligentes</strong>
+            <span>Troque ingredientes mantendo o perfil calórico e nutricional.</span>
+          </div>
+          <div class="auth-highlight-card">
+            <strong>Registro em Segundos</strong>
+            <span>Busca inteligente, leitor de código de barras e favoritos.</span>
+          </div>
+          <div class="auth-highlight-card cream">
+            <strong>Evolução Sustentável</strong>
+            <span>Gráficos interativos, hidratação e marcos alcançados.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <span class="kicker">Onboarding &amp; Segurança</span>
+          <h2 id="auth-title">Bem-vindo ao NutriPlan</h2>
+          <p id="auth-subtitle">Acesso rápido e seguro ao seu aplicativo de saúde.</p>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" id="tab-login" class="auth-tab active">Entrar</button>
+          <button type="button" id="tab-signup" class="auth-tab">Criar Conta</button>
+        </div>
+
+        <form id="auth-form">
+          <div id="signup-name-group" class="form-group hidden">
+            <label class="form-label" for="auth-name">Nome completo</label>
+            <input id="auth-name" class="form-input" type="text" placeholder="Ex.: Marina Silva" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="auth-email">E-mail</label>
+            <input id="auth-email" class="form-input" type="email" value="usuario@nutriplan.com.br" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="auth-password">Senha</label>
+            <input id="auth-password" class="form-input" type="password" value="••••••••" required />
+          </div>
+
+          <div class="auth-links">
+            <label style="display:flex;align-items:center;gap:6px;color:var(--text-muted);cursor:pointer;">
+              <input id="auth-enable-2fa" type="checkbox" checked />
+              <span>Verificação em 2 etapas (2FA)</span>
+            </label>
+            <button type="button" id="btn-forgot-pw" class="text-link">Esqueci minha senha</button>
+          </div>
+
+          <button type="submit" id="btn-auth-submit" class="btn btn-orange btn-full">
+            Entrar com Segurança
+          </button>
+        </form>
+
+        <div class="divider-text">ou continue com</div>
+
+        <div class="social-buttons">
+          <button type="button" id="btn-google-login" class="btn-social btn-google">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/>
+              <path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-2.9l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/>
+              <path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3V6.6H1.2C.4 8.2 0 10.1 0 12s.4 3.8 1.2 5.4l4-3.1z"/>
+              <path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C18 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.6l4 3.1c1-2.9 3.7-4.9 6.8-4.9z"/>
+            </svg>
+            <span>Continuar com Google</span>
+          </button>
+          <button type="button" id="btn-apple-login" class="btn-social btn-apple">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+            </svg>
+            <span>Continuar com Apple</span>
+          </button>
+        </div>
+
+        <div style="margin-top:12px;">
+          <button type="button" id="btn-quick-demo" class="btn btn-secondary btn-full btn-sm">
+            ⚡ Acesso Rápido ao Dashboard (Modo Demo)
+          </button>
+        </div>
+
+        <div class="security-note">
+          <span>🔒</span>
+          <span>Autenticação em duas etapas integrada para proteção dos seus dados pessoais.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA 2: ONBOARDING PASSO A PASSO (Slides 2, 3 e 8)
+       ========================================================= -->
+  <section id="view-onboarding" class="onboarding-screen hidden">
+    <div class="onboarding-card">
+      <div class="onboarding-top">
+        <div class="brand-logo">
+          <span class="brand-mark"></span>
+          <span>NutriPlan</span>
+        </div>
+        <span class="badge badge-orange">Configuração Inicial Guiada</span>
+      </div>
+
+      <div class="stepper">
+        <div id="step-ind-1" class="step-item active">
+          <span class="step-dot">1</span>
+          <span class="step-label">Metas &amp; Medidas</span>
+        </div>
+        <div class="step-line"></div>
+        <div id="step-ind-2" class="step-item">
+          <span class="step-dot">2</span>
+          <span class="step-label">Restrições</span>
+        </div>
+        <div class="step-line"></div>
+        <div id="step-ind-3" class="step-item">
+          <span class="step-dot">3</span>
+          <span class="step-label">Hábitos Diários</span>
+        </div>
+      </div>
+
+      <!-- Passo 1: Metas Pessoais e Medidas Iniciais -->
+      <div id="onb-step-1">
+        <span class="kicker">Perfil Individualizado</span>
+        <h2>Qual é o seu objetivo principal?</h2>
+        <p style="color:var(--text-muted);margin:6px 0 18px;">
+          Configure sua meta e medidas iniciais para estabelecermos marcos realistas de evolução.
+        </p>
+
+        <div class="goal-grid">
+          <button type="button" class="option-card selected" data-goal="lose">
+            <span class="opt-icon">🎯</span>
+            <strong>Perda de Peso</strong>
+            <span>Déficit calórico inteligente preservando massa magra.</span>
+          </button>
+          <button type="button" class="option-card" data-goal="gain">
+            <span class="opt-icon">💪</span>
+            <strong>Ganho de Massa</strong>
+            <span>Superávit controlado com foco em aporte proteico.</span>
+          </button>
+          <button type="button" class="option-card" data-goal="maintain">
+            <span class="opt-icon">🌿</span>
+            <strong>Manutenção da Saúde</strong>
+            <span>Equilíbrio nutricional e energia consistente no dia a dia.</span>
+          </button>
+        </div>
+
+        <div class="grid-4">
+          <div class="form-group">
+            <label class="form-label" for="onb-weight">Peso Atual (kg)</label>
+            <input id="onb-weight" class="form-input" type="number" step="0.1" value="76.2" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="onb-target-weight">Peso Meta (kg)</label>
+            <input id="onb-target-weight" class="form-input" type="number" step="0.1" value="72.0" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="onb-height">Altura (cm)</label>
+            <input id="onb-height" class="form-input" type="number" value="174" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="onb-waist">Cintura Inicial (cm)</label>
+            <input id="onb-waist" class="form-input" type="number" value="83" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Passo 2: Restrições Alimentares -->
+      <div id="onb-step-2" class="hidden">
+        <span class="kicker">Perfil Individualizado</span>
+        <h2>Possui restrições ou preferências alimentares?</h2>
+        <p style="color:var(--text-muted);margin:6px 0 18px;">
+          O NutriPlan adapta automaticamente seu cardápio e as Substituições Inteligentes.
+        </p>
+
+        <div id="onb-restrictions-chips" class="chips-wrap"></div>
+
+        <div class="form-group" style="max-width:420px;">
+          <label class="form-label" for="onb-custom-restriction">Adicionar outra restrição / alergia</label>
+          <div style="display:flex;gap:8px;">
+            <input id="onb-custom-restriction" class="form-input" type="text" placeholder="Ex.: Alergia a morango" />
+            <button type="button" id="btn-onb-add-restriction" class="btn btn-secondary">Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Passo 3: Hábitos Diários -->
+      <div id="onb-step-3" class="hidden">
+        <span class="kicker">Perfil Individualizado</span>
+        <h2>Mapeamento dos seus hábitos diários</h2>
+        <p style="color:var(--text-muted);margin:6px 0 18px;">
+          Sua rotina de exercícios e hidratação adapta as recomendações calóricas e lembretes.
+        </p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="onb-activity">Rotina de Exercícios Físicos</label>
+            <select id="onb-activity" class="form-select">
+              <option value="sedentary">Sedentário (pouco ou nenhum exercício)</option>
+              <option value="light">Leve (1 a 2 treinos por semana)</option>
+              <option value="moderate" selected>Moderado (3 a 5 treinos por semana)</option>
+              <option value="intense">Intenso (6 a 7 treinos por semana)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="onb-water-goal">Meta Diária de Água (ml)</label>
+            <input id="onb-water-goal" class="form-input" type="number" step="250" value="2500" />
+          </div>
+        </div>
+
+        <div class="onboarding-preview-banner">
+          <div>
+            <span class="kicker" style="margin-bottom:2px;">Recomendação Calculada</span>
+            <h3 id="onb-calc-preview">Meta sugerida: 2.200 kcal / dia</h3>
+            <p id="onb-macros-preview" style="font-size:0.85rem;color:var(--text-muted);">
+              Carboidratos: 245g • Proteínas: 150g • Gorduras: 68g
+            </p>
+          </div>
+          <span class="badge badge-green">✔ Personalizado em tempo real</span>
+        </div>
+      </div>
+
+      <div class="onboarding-footer">
+        <button type="button" id="btn-onb-prev" class="btn btn-outline hidden">← Voltar</button>
+        <div style="margin-left:auto;display:flex;gap:10px;">
+          <button type="button" id="btn-onb-skip" class="btn btn-ghost">Pular para Dashboard</button>
+          <button type="button" id="btn-onb-next" class="btn btn-primary">Próximo Passo →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       TELA PRINCIPAL DO APLICATIVO (Slides 3 a 8)
+       ========================================================= -->
+  <div id="view-app" class="app-shell hidden">
+    <!-- Sidebar Desktop -->
+    <aside class="sidebar">
+      <div>
+        <div class="brand-logo lg">
+          <span class="brand-mark"></span>
+          <span>NutriPlan</span>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Navegação principal">
+          <button type="button" class="nav-item active" data-screen="dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-item" data-screen="plan">
+            <span class="nav-icon">🥗</span>
+            <span>Plano Alimentar</span>
+          </button>
+          <button type="button" class="nav-item" data-screen="log">
+            <span class="nav-icon">➕</span>
+            <span>Registrar Refeição</span>
+          </button>
+          <button type="button" class="nav-item" data-screen="database">
+            <span class="nav-icon">🔄</span>
+            <span>Tabela &amp; Substituições</span>
+          </button>
+          <button type="button" class="nav-item" data-screen="history">
+            <span class="nav-icon">📈</span>
+            <span>Histórico &amp; Evolução</span>
+          </button>
+          <button type="button" class="nav-item" data-screen="profile">
+            <span class="nav-icon">👤</span>
+            <span>Perfil Individualizado</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="user-pill" data-screen="profile">
+          <span id="sidebar-avatar" class="user-avatar">U</span>
+          <span class="user-pill-info">
+            <strong id="sidebar-user-name">Usuário NutriPlan</strong>
+            <span id="sidebar-user-goal">Meta: 2.200 kcal</span>
+          </span>
+        </button>
+        <button type="button" id="btn-logout" data-action="logout" class="btn btn-outline btn-sm btn-full">
+          Sair da Conta
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="brand-logo mobile-brand">
+            <span class="brand-mark"></span>
+          </div>
+          <div class="topbar-title">
+            <h2 id="topbar-heading">Central de Acompanhamento</h2>
+            <p id="topbar-sub">Visão em tempo real do seu progresso diário</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <span id="topbar-streak-badge" class="badge badge-orange">🔥 12 dias na meta</span>
+          <button type="button" class="btn btn-primary btn-sm" data-goto="log">
+            + Registrar Refeição
+          </button>
+          <button type="button" id="btn-topbar-logout" data-action="logout" class="btn btn-outline btn-sm" title="Sair da Conta">
+            🚪 Sair
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- ==================== SCREEN: DASHBOARD (Slide 4) ==================== -->
+        <section id="screen-dashboard" class="screen active">
+          <div class="dashboard-grid">
+            <!-- O Coração do NutriPlan -->
+            <div class="card card-mint">
+              <div class="card-header">
+                <div>
+                  <span class="kicker green">Dashboard Principal</span>
+                  <h2 style="font-size:1.45rem;">O Coração do NutriPlan</h2>
+                </div>
+                <span id="dash-goal-badge" class="badge badge-green">Perda de Peso</span>
+              </div>
+              <p style="color:var(--text-muted);font-size:0.9rem;">
+                Visão clara e em tempo real comparando o seu consumo calórico atual e macronutrientes com a meta do dia.
+              </p>
+
+              <div class="calorie-hero">
+                <div class="calorie-numbers">
+                  <span>Consumo Calórico Diário</span>
+                  <strong id="dash-calories-text">1.800 / 2.200 kcal</strong>
+                  <span id="dash-calories-remaining" style="color:var(--green-dark);font-weight:600;margin-top:2px;">
+                    Restam 400 kcal para a meta de hoje
+                  </span>
+                </div>
+
+                <div class="calorie-ring-wrap">
+                  <svg width="96" height="96" viewBox="0 0 96 96">
+                    <circle cx="48" cy="48" r="40" fill="none" stroke="#dce7df" stroke-width="10"></circle>
+                    <circle id="dash-calorie-ring" cx="48" cy="48" r="40" fill="none" stroke="#17c94e" stroke-width="10"
+                      stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="45"
+                      transform="rotate(-90 48 48)"></circle>
+                  </svg>
+                  <div class="calorie-ring-text">
+                    <span id="dash-calorie-pct">82%</span>
+                    <small>da meta</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="progress-track">
+                <div id="dash-calorie-bar" class="progress-fill" style="width: 82%;"></div>
+              </div>
+
+              <div class="macro-grid">
+                <div class="macro-card">
+                  <div class="macro-bar-accent carbs"></div>
+                  <div class="macro-info">
+                    <span>Carboidratos</span>
+                    <strong id="dash-carbs-val">210g consumidos</strong>
+                    <small id="dash-carbs-goal">Meta: 245g</small>
+                  </div>
+                </div>
+                <div class="macro-card">
+                  <div class="macro-bar-accent protein"></div>
+                  <div class="macro-info">
+                    <span>Proteínas</span>
+                    <strong id="dash-protein-val">125g consumidas</strong>
+                    <small id="dash-protein-goal">Meta: 150g</small>
+                  </div>
+                </div>
+                <div class="macro-card">
+                  <div class="macro-bar-accent fat"></div>
+                  <div class="macro-info">
+                    <span>Gorduras</span>
+                    <strong id="dash-fat-val">55g consumidas</strong>
+                    <small id="dash-fat-goal">Meta: 68g</small>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+                <button type="button" class="btn btn-primary" data-goto="plan">
+                  🥗 Ver Plano Alimentar
+                </button>
+                <button type="button" class="btn btn-outline" data-goto="log">
+                  ➕ Adicionar Alimento
+                </button>
+                <button type="button" class="btn btn-outline" data-goto="database">
+                  🔄 Substituições Inteligentes
+                </button>
+              </div>
+            </div>
+
+            <!-- Coluna Direita: Alertas de Hidratação + Horários de Refeições -->
+            <div class="dashboard-side">
+              <div class="card card-cream">
+                <div class="card-header" style="margin-bottom:6px;">
+                  <div>
+                    <span class="kicker">Rotina Saudável</span>
+                    <h3>💧 Alertas de Hidratação</h3>
+                  </div>
+                  <button type="button" id="btn-test-hydration-alert" class="btn btn-outline btn-sm">
+                    🔔 Simular Alerta
+                  </button>
+                </div>
+                <p style="font-size:0.86rem;color:var(--text-muted);">
+                  Lembretes inteligentes programados para garantir hidratação adequada ao longo do dia.
+                </p>
+
+                <div class="hydration-stats">
+                  <strong id="dash-water-text">1.500 / 2.500 ml</strong>
+                  <span id="dash-water-pct" class="badge badge-orange">60%</span>
+                </div>
+                <div class="progress-track" style="height:10px;background:#f7dec1;">
+                  <div id="dash-water-bar" class="progress-fill" style="width:60%;background:var(--orange);"></div>
+                </div>
+
+                <div id="dash-water-reminder" class="reminder-pill">
+                  ⏰ Próximo lembrete: 250ml às 15:30
+                </div>
+
+                <div class="hydration-actions">
+                  <button type="button" class="btn btn-orange btn-sm" data-add-water="250">+ 250ml</button>
+                  <button type="button" class="btn btn-orange btn-sm" data-add-water="500">+ 500ml</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-add-water="-250">- 250ml</button>
+                </div>
+              </div>
+
+              <div class="card card-mint">
+                <div class="card-header" style="margin-bottom:6px;">
+                  <div>
+                    <span class="kicker green">Consistência</span>
+                    <h3>🕒 Horários de Refeições</h3>
+                  </div>
+                </div>
+                <p style="font-size:0.86rem;color:var(--text-muted);">
+                  Sugestões de horários para manter foco e consistência na rotina nutricional.
+                </p>
+
+                <div id="dash-meal-schedule" class="schedule-list"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: PLANO ALIMENTAR (Slide 5) ==================== -->
+        <section id="screen-plan" class="screen">
+          <div class="section-header">
+            <div>
+              <span class="kicker">Plano Alimentar Personalizado</span>
+              <h1>Organização de Refeições Sob Medida</h1>
+              <p>
+                Porções exatas baseadas no seu perfil. Ajuste quantidades ou faça substituições e o sistema recalcula o equilíbrio diário automaticamente.
+              </p>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-adapt-plan" class="btn btn-secondary btn-sm">
+                ✨ Adaptar às Minhas Restrições
+              </button>
+              <button type="button" id="btn-reset-plan" class="btn btn-outline btn-sm">
+                ↺ Restaurar Plano Base
+              </button>
+            </div>
+          </div>
+
+          <div class="plan-summary-bar">
+            <div class="summary-stat">
+              <span>Meta Diária</span>
+              <strong id="plan-goal-kcal">2.200 kcal</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Total Planejado</span>
+              <strong id="plan-planned-kcal">1.980 kcal</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Já Consumido Hoje</span>
+              <strong id="plan-consumed-kcal">1.800 kcal</strong>
+            </div>
+            <div class="summary-stat">
+              <span>Saldo Restante</span>
+              <strong id="plan-remaining-kcal">400 kcal</strong>
+            </div>
+          </div>
+
+          <div id="plan-active-restrictions" style="margin-bottom:16px;display:flex;gap:8px;flex-wrap:wrap;"></div>
+
+          <div id="meal-plan-container" class="meal-sections"></div>
+        </section>
+
+        <!-- ==================== SCREEN: REGISTRO DE REFEIÇÕES (Slide 7) ==================== -->
+        <section id="screen-log" class="screen">
+          <div class="section-header">
+            <div>
+              <span class="kicker">Registro de Refeições</span>
+              <h1>Praticidade na Contagem de Macronutrientes</h1>
+              <p>
+                A contagem de calorias e macronutrientes é atualizada instantaneamente a cada novo registro inserido.
+              </p>
+            </div>
+          </div>
+
+          <div class="method-tabs">
+            <button type="button" class="method-tab active" data-log-tab="search">
+              <span>🔍</span> Busca Inteligente
+            </button>
+            <button type="button" class="method-tab" data-log-tab="barcode">
+              <span>📷</span> Leitor de Código de Barras
+            </button>
+            <button type="button" class="method-tab" data-log-tab="favorites">
+              <span>⭐</span> Refeições Favoritas (1 Clique)
+            </button>
+          </div>
+
+          <div class="grid-2" style="align-items:start;">
+            <!-- Painel Esquerdo: Método Ativo -->
+            <div class="card">
+              <!-- Método 1: Busca Inteligente -->
+              <div id="log-pane-search">
+                <h3>Busca Inteligente com Autocompletar</h3>
+                <p style="font-size:0.86rem;color:var(--text-muted);margin:4px 0 16px;">
+                  Digite o nome do alimento para visualizar porção e macros instantaneamente.
+                </p>
+
+                <div class="form-group autocomplete-wrap">
+                  <label class="form-label" for="log-search-input">Alimento ou produto</label>
+                  <input id="log-search-input" class="form-input" type="text"
+                    placeholder="Ex.: Frango, arroz integral, iogurte, whey, banana..." autocomplete="off" />
+                  <div id="log-autocomplete-list" class="autocomplete-results hidden"></div>
+                </div>
+
+                <div id="log-selected-food-card" class="card card-mint hidden" style="padding:16px;margin-bottom:14px;">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+                    <div>
+                      <strong id="selected-food-name" style="color:var(--green-dark);">Alimento</strong>
+                      <div id="selected-food-meta" style="font-size:0.82rem;color:var(--text-muted);margin-top:2px;"></div>
+                    </div>
+                    <span id="selected-food-badge" class="badge badge-green">In Natura</span>
+                  </div>
+
+                  <div class="grid-2" style="margin-top:12px;">
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="log-grams-input">Quantidade (g / ml)</label>
+                      <input id="log-grams-input" class="form-input" type="number" min="5" step="5" value="100" />
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                      <label class="form-label" for="log-meal-select">Refeição</label>
+                      <select id="log-meal-select" class="form-select">
+                        <option value="breakfast">Café da Manhã</option>
+                        <option value="lunch" selected>Almoço</option>
+                        <option value="snack">Lanche da Tarde</option>
+                        <option value="dinner">Jantar</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div id="selected-food-calc" style="margin-top:12px;font-size:0.86rem;font-weight:700;color:var(--green-dark);"></div>
+
+                  <div style="display:flex;gap:8px;margin-top:12px;">
+                    <button type="button" id="btn-confirm-add-food" class="btn btn-primary btn-full">
+                      ✔ Registrar no Diário
+                    </button>
+                    <button type="button" id="btn-save-food-fav" class="btn btn-secondary btn-sm">
+                      ⭐ Favoritar
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Método 2: Leitor de Código de Barras -->
+              <div id="log-pane-barcode" class="hidden">
+                <h3>Leitor de Código de Barras Integrado</h3>
+                <p style="font-size:0.86rem;color:var(--text-muted);margin:4px 0 14px;">
+                  Aponte a câmera para produtos embalados ou simule a leitura instantânea abaixo.
+                </p>
+
+                <div class="scanner-box">
+                  <video id="scanner-video" class="scanner-video hidden" autoplay playsinline muted></video>
+                  <div id="scanner-reticle" class="scanner-reticle">
+                    <div class="scanner-laser"></div>
+                    <span style="font-size:0.78rem;color:#cbd5e1;">Alinhe o código de barras aqui</span>
+                  </div>
+                  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+                    <button type="button" id="btn-start-camera" class="btn btn-primary btn-sm">
+                      📷 Ativar Câmera
+                    </button>
+                    <button type="button" id="btn-stop-camera" class="btn btn-outline btn-sm hidden" style="color:#fff;border-color:#475569;">
+                      Parar Câmera
+                    </button>
+                  </div>
+                </div>
+
+                <div class="form-group" style="margin-top:14px;">
+                  <label class="form-label" for="barcode-manual-input">Ou digite o código EAN</label>
+                  <div style="display:flex;gap:8px;">
+                    <input id="barcode-manual-input" class="form-input" type="text" placeholder="Ex.: 7898951234567" />
+                    <button type="button" id="btn-lookup-barcode" class="btn btn-secondary">Buscar EAN</button>
+                  </div>
+                </div>
+
+                <p style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:8px;">
+                  Simular leitura rápida de produtos embalados:
+                </p>
+                <div id="barcode-samples" class="chips-wrap" style="margin-bottom:12px;"></div>
+
+                <div id="barcode-result-box" class="card card-cream hidden" style="padding:16px;"></div>
+              </div>
+
+              <!-- Método 3: Refeições Favoritas -->
+              <div id="log-pane-favorites" class="hidden">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+                  <div>
+                    <h3>Refeições Favoritas</h3>
+                    <p style="font-size:0.86rem;color:var(--text-muted);">
+                      Salve combinações frequentes para inserção com apenas um clique.
+                    </p>
+                  </div>
+                </div>
+
+                <div id="favorites-list" style="display:flex;flex-direction:column;gap:12px;"></div>
+              </div>
+            </div>
+
+            <!-- Painel Direito: Diário Registrado Hoje -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="kicker green">Tempo Real</span>
+                  <h3>Registros de Hoje</h3>
+                </div>
+                <span id="log-today-total" class="badge badge-green">1.800 kcal</span>
+              </div>
+
+              <div id="today-log-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: TABELA NUTRICIONAL & SUBSTITUIÇÕES (Slide 6) ==================== -->
+        <section id="screen-database" class="screen">
+          <div class="section-header">
+            <div>
+              <span class="kicker dark-green">Base de Dados Integrada &amp; Recurso Inovador</span>
+              <h1>Tabela Nutricional Completa e Substituições Inteligentes</h1>
+              <p>
+                Consulte alimentos in natura e industrializados e gere alternativas equivalentes em calorias e macronutrientes.
+              </p>
+            </div>
+          </div>
+
+          <!-- Simulador de Substituições Inteligentes -->
+          <div class="card card-cream" style="margin-bottom:20px;">
+            <div class="card-header" style="margin-bottom:10px;">
+              <div>
+                <span class="kicker">Recurso Inovador</span>
+                <h3>🔄 Simulador de Substituições Inteligentes</h3>
+              </div>
+              <span class="badge badge-orange">Equivalência Automática</span>
+            </div>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">
+              Não tem um ingrediente em casa ou quer variar o cardápio? Escolha um alimento abaixo para ver alternativas compatíveis com seu perfil e a porção exata equivalente.
+            </p>
+
+            <div class="grid-3" style="align-items:end;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="sub-source-select">Alimento original</label>
+                <select id="sub-source-select" class="form-select"></select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label" for="sub-source-grams">Porção atual (g/ml)</label>
+                <input id="sub-source-grams" class="form-input" type="number" min="10" step="10" value="120" />
+              </div>
+              <div>
+                <button type="button" id="btn-run-smart-sub" class="btn btn-orange btn-full">
+                  Gerar Substituições Inteligentes
+                </button>
+              </div>
+            </div>
+
+            <div id="smart-sub-results" style="display:grid;gap:10px;margin-top:16px;"></div>
+          </div>
+
+          <!-- Tabela Nutricional Completa -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="kicker green">Base Validada</span>
+                <h3>Tabela Nutricional Completa</h3>
+              </div>
+              <span id="db-count-badge" class="badge badge-green">42 alimentos</span>
+            </div>
+
+            <div class="db-toolbar">
+              <input id="db-search" class="form-input" style="flex:1;min-width:220px;" type="text"
+                placeholder="Buscar alimento na tabela..." />
+              <select id="db-category-filter" class="form-select" style="width:auto;">
+                <option value="all">Todos os tipos (In Natura e Industrializados)</option>
+                <option value="In Natura">Somente In Natura</option>
+                <option value="Industrializado">Somente Industrializados</option>
+              </select>
+              <select id="db-group-filter" class="form-select" style="width:auto;">
+                <option value="all">Todos os grupos</option>
+                <option value="Proteína">Proteínas</option>
+                <option value="Carboidrato">Carboidratos</option>
+                <option value="Gordura">Gorduras Boas</option>
+                <option value="Laticínios & Alternativas">Laticínios &amp; Alternativas</option>
+                <option value="Frutas & Vegetais">Frutas &amp; Vegetais</option>
+                <option value="Snacks & Suplementos">Snacks &amp; Suplementos</option>
+              </select>
+              <label style="display:flex;align-items:center;gap:6px;font-size:0.84rem;font-weight:600;color:var(--green-dark);">
+                <input id="db-only-compatible" type="checkbox" />
+                <span>Compatíveis com minhas restrições</span>
+              </label>
+            </div>
+
+            <div class="table-wrap">
+              <table class="nutri-table">
+                <thead>
+                  <tr>
+                    <th>Alimento</th>
+                    <th>Porção</th>
+                    <th>Calorias</th>
+                    <th>Carbs</th>
+                    <th>Prot.</th>
+                    <th>Gord.</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="nutri-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: HISTÓRICO E RESULTADOS (Slide 8) ==================== -->
+        <section id="screen-history" class="screen">
+          <div class="section-header">
+            <div>
+              <span class="kicker">Histórico e Resultados</span>
+              <h1>Monitoramento de Evolução para Metas Sustentáveis</h1>
+              <p>
+                Relatórios visuais e gráficos interativos para acompanhar como mudanças graduais geram resultados duradouros.
+              </p>
+            </div>
+            <button type="button" id="btn-open-checkin" class="btn btn-primary">
+              ⚖️ Registrar Peso &amp; Medidas
+            </button>
+          </div>
+
+          <!-- Os 3 Pilares do Slide 8 -->
+          <div class="pillars-grid">
+            <div class="card card-mint">
+              <span class="pillar-num">1</span>
+              <h3>Configuração Inicial</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0 12px;">
+                Peso corporal e medidas iniciais mapeados para marcos realistas.
+              </p>
+              <div id="hist-initial-stats" style="font-size:0.88rem;display:grid;gap:4px;"></div>
+            </div>
+
+            <div class="card card-mint">
+              <span class="pillar-num">2</span>
+              <h3>Acompanhamento Diário</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0 12px;">
+                Registro consistente respaldado por gráficos de aderência ao longo das semanas.
+              </p>
+              <div id="hist-adherence-stats" style="font-size:0.88rem;display:grid;gap:4px;"></div>
+            </div>
+
+            <div class="card card-cream">
+              <span class="pillar-num orange">3</span>
+              <h3>Resultados Sustentáveis</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0 12px;">
+                Celebração de marcos alcançados e sequências de dias na meta.
+              </p>
+              <div style="font-size:1.35rem;font-weight:800;color:var(--orange-dark);" id="hist-streak-display">
+                🔥 12 dias seguidos na meta
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:20px;">
+            <!-- Gráfico de Calorias -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="kicker green">Consumo vs. Meta</span>
+                  <h3>Aderência Calórica</h3>
+                </div>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm period-btn active" data-period="weekly">7 dias</button>
+                  <button type="button" class="btn btn-outline btn-sm period-btn" data-period="monthly">4 semanas</button>
+                </div>
+              </div>
+              <div class="chart-box">
+                <div id="calories-bar-chart" class="bar-chart"></div>
+              </div>
+            </div>
+
+            <!-- Gráfico de Evolução de Peso -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <span class="kicker">Tendência Corporal</span>
+                  <h3>Evolução do Peso (kg)</h3>
+                </div>
+                <span id="weight-delta-badge" class="badge badge-green">-2,2 kg</span>
+              </div>
+              <div id="weight-svg-container" style="width:100%;overflow:hidden;"></div>
+            </div>
+          </div>
+
+          <!-- Marcos e Conquistas -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <span class="kicker">Resultados Sustentáveis</span>
+                <h3>Marcos Alcançados &amp; Conquistas</h3>
+              </div>
+              <span id="achievements-count" class="badge badge-orange">5 de 6 desbloqueados</span>
+            </div>
+            <div id="achievements-grid" class="achievements-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== SCREEN: PERFIL INDIVIDUALIZADO (Slide 3) ==================== -->
+        <section id="screen-profile" class="screen">
+          <div class="section-header">
+            <div>
+              <span class="kicker">Perfil Individualizado</span>
+              <h1>Personalização Completa: Metas, Restrições e Hábitos</h1>
+              <p>
+                Cada jornada é única. Atualize suas metas, restrições alimentares e rotina para recalcular o plano automaticamente.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <!-- Metas Pessoais -->
+            <div class="card card-mint">
+              <span class="badge badge-green" style="margin-bottom:10px;">🎯 Metas Pessoais</span>
+              <h3>Objetivo &amp; Medidas</h3>
+              <div class="form-group" style="margin-top:12px;">
+                <label class="form-label" for="prof-name">Nome</label>
+                <input id="prof-name" class="form-input" type="text" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-goal">Objetivo Principal</label>
+                <select id="prof-goal" class="form-select">
+                  <option value="lose">Perda de Peso</option>
+                  <option value="gain">Ganho de Massa Muscular</option>
+                  <option value="maintain">Manutenção da Saúde Geral</option>
+                </select>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="prof-weight">Peso Atual (kg)</label>
+                  <input id="prof-weight" class="form-input" type="number" step="0.1" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-target-weight">Peso Meta (kg)</label>
+                  <input id="prof-target-weight" class="form-input" type="number" step="0.1" />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="prof-height">Altura (cm)</label>
+                  <input id="prof-height" class="form-input" type="number" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="prof-waist">Cintura (cm)</label>
+                  <input id="prof-waist" class="form-input" type="number" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Restrições Alimentares -->
+            <div class="card card-mint">
+              <span class="badge badge-green" style="margin-bottom:10px;">🍏 Restrições Alimentares</span>
+              <h3>Preferências &amp; Alergias</h3>
+              <p style="font-size:0.84rem;color:var(--text-muted);margin:6px 0 12px;">
+                Selecione restrições para filtrar sugestões, plano e substituições.
+              </p>
+              <div id="prof-restrictions-chips" class="chips-wrap"></div>
+              <div class="form-group">
+                <label class="form-label" for="prof-custom-restriction">Restrição personalizada</label>
+                <div style="display:flex;gap:8px;">
+                  <input id="prof-custom-restriction" class="form-input" type="text" placeholder="Ex.: Sem corantes" />
+                  <button type="button" id="btn-prof-add-restriction" class="btn btn-secondary btn-sm">Add</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hábitos Diários -->
+            <div class="card card-mint">
+              <span class="badge badge-orange" style="margin-bottom:10px;">📊 Hábitos Diários</span>
+              <h3>Rotina &amp; Hidratação</h3>
+              <div class="form-group" style="margin-top:12px;">
+                <label class="form-label" for="prof-activity">Rotina de Exercícios</label>
+                <select id="prof-activity" class="form-select">
+                  <option value="sedentary">Sedentário</option>
+                  <option value="light">Leve (1-2x/semana)</option>
+                  <option value="moderate">Moderado (3-5x/semana)</option>
+                  <option value="intense">Intenso (6-7x/semana)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-water-goal">Meta de Água (ml/dia)</label>
+                <input id="prof-water-goal" class="form-input" type="number" step="250" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="prof-next-reminder">Próximo Lembrete de Hidratação</label>
+                <input id="prof-next-reminder" class="form-input" type="time" value="15:30" />
+              </div>
+              <label style="display:flex;align-items:center;gap:8px;font-size:0.86rem;font-weight:600;margin-top:6px;">
+                <input id="prof-2fa-enabled" type="checkbox" checked />
+                <span>Autenticação em 2 etapas ativa (2FA)</span>
+              </label>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap;">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="btn-reset-demo-data" class="btn btn-outline">
+                ↺ Restaurar Dados de Demonstração
+              </button>
+              <button type="button" id="btn-profile-logout" data-action="logout" class="btn btn-outline" style="color:#b91c1c;border-color:#fecaca;">
+                🚪 Sair da Conta
+              </button>
+            </div>
+            <button type="button" id="btn-save-profile" class="btn btn-primary">
+              ✔ Salvar Perfil e Recalcular Metas
+            </button>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Nav Mobile -->
+    <nav class="mobile-bottom-nav" aria-label="Navegação mobile">
+      <button type="button" class="mobile-nav-btn active" data-screen="dashboard">
+        <span class="ico">📊</span><span>Início</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-screen="plan">
+        <span class="ico">🥗</span><span>Plano</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-screen="log">
+        <span class="ico">➕</span><span>Registrar</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-screen="database">
+        <span class="ico">🔄</span><span>Tabela</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-screen="history">
+        <span class="ico">📈</span><span>Evolução</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-screen="profile">
+        <span class="ico">👤</span><span>Perfil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODAIS INTERATIVOS
+       ========================================================= -->
+  <!-- Modal 2FA (Slide 2) -->
+  <div id="modal-2fa" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="kicker">Segurança em Duas Etapas</span>
+          <h3>Verificação de Identidade</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-2fa">✕</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-muted);">
+        Enviamos um código de segurança de 6 dígitos para <strong id="tfa-email-label">seu e-mail</strong>.
+        Para demonstração, utilize o código <strong style="color:var(--green-dark);">248190</strong> (já preenchido abaixo ou digite qualquer 6 dígitos).
+      </p>
+
+      <div class="otp-inputs">
+        <input class="otp-digit" maxlength="1" value="2" />
+        <input class="otp-digit" maxlength="1" value="4" />
+        <input class="otp-digit" maxlength="1" value="8" />
+        <input class="otp-digit" maxlength="1" value="1" />
+        <input class="otp-digit" maxlength="1" value="9" />
+        <input class="otp-digit" maxlength="1" value="0" />
+      </div>
+
+      <button type="button" id="btn-verify-2fa" class="btn btn-primary btn-full">
+        Verificar e Acessar NutriPlan
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal Substituição Inteligente no Plano (Slide 6) -->
+  <div id="modal-sub" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="kicker">Substituições Inteligentes</span>
+          <h3 id="modal-sub-title">Substituir Ingrediente</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-sub">✕</button>
+      </div>
+      <p id="modal-sub-desc" style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;"></p>
+      <div id="modal-sub-list" style="display:grid;gap:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Modal Detalhes da Refeição (Slide 5) -->
+  <div id="modal-meal-details" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="kicker green">Porções Precisas &amp; Nutrição</span>
+          <h3 id="modal-meal-title">Detalhes da Refeição</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-meal-details">✕</button>
+      </div>
+      <div id="modal-meal-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Registrar Peso e Medidas (Slide 8) -->
+  <div id="modal-checkin" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <span class="kicker">Acompanhamento de Evolução</span>
+          <h3>Nova Medição Corporal</h3>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="modal-checkin">✕</button>
+      </div>
+      <form id="checkin-form">
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label" for="checkin-weight">Peso Atual (kg)</label>
+            <input id="checkin-weight" class="form-input" type="number" step="0.1" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="checkin-waist">Cintura (cm)</label>
+            <input id="checkin-waist" class="form-input" type="number" step="0.5" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Salvar Evolução</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

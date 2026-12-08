@@ -1,0 +1,23 @@
+# Dependências e ambientes
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# Builds, caches e controle de versão
+dist/
+build/
+.next/
+.git/
+.vscode/
+
+# Arquivos grandes ou gerados automaticamente
+*.lock
+package-lock.json
+yarn.lock
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.sqlite
+*.db

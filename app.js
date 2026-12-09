@@ -113,13 +113,23 @@
     }
   }
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // Ignora erro de quota caso ocorra
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    // Sincroniza também com o IndexedDB (NutriPlanDB)
+    if (typeof NutriDB !== 'undefined' && state.user?.email) {
+      NutriDB.put('users', {
+        ...state.user,
+        waterConsumedMl: state.waterConsumedMl,
+        streakDays: state.streakDays,
+        mealPlan: state.mealPlan,
+        favorites: state.favorites
+      });
     }
+  } catch {
+    // Ignora erro caso ocorra
   }
+}
 
   /* =========================================================
      UTILITÁRIOS NUTRICIONAIS
@@ -1659,6 +1669,12 @@
      INICIALIZAÇÃO
      ========================================================= */
   document.addEventListener('DOMContentLoaded', () => {
+    if (
+      typeof NutriDB !== "undefined" &&
+      typeof FOOD_DATABASE !== "undefined"
+    ) {
+      NutriDB.seedInitialData(FOOD_DATABASE);
+    }
     setupGlobalNavigation();
     setupAuthEvents();
     setupOnboardingEvents();
